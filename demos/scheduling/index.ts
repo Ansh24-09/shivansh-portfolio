@@ -1,1 +1,1 @@
-export function SchedulingDemo() { return null; }
+export { default as SchedulingDemo } from "./SchedulingDemo";

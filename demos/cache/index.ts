@@ -1,1 +1,1 @@
-export function CacheDemo() { return null; }
+export { default as CacheDemo } from "./CacheDemo";
