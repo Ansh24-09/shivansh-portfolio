@@ -1,1 +1,1 @@
-export function FraudDemo() { return null; }
+export { default, default as FraudDemo } from "./FraudDemo";

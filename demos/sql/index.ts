@@ -1,1 +1,1 @@
-export function SqlDemo() { return null; }
+export { default, default as SqlDemo } from "./SqlDemo";
