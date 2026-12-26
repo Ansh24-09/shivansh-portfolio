@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Shivansh Tripathi's portfolio
 
-## Getting Started
+A dark portfolio site that reacts to the visitor's cursor, touch, scroll and phone tilt, with a working demo for each project.
 
-First, run the development server:
+Built with Next.js, TypeScript, Tailwind CSS, Motion and three.js. Every page is static.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm test           # demo logic and tilt maths
+npm run lint
+npm run typecheck
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things are
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Path | What it holds |
+|---|---|
+| `content/projects.ts` | All the words and numbers. Edit this to change the site. |
+| `app/` | Home page, one page per project, styles and the share image |
+| `components/` | Page sections |
+| `demos/` | One folder per project demo. The logic is kept apart from the React code and has tests. |
+| `lib/motion-input.ts` | Turns mouse, touch and tilt into one position that every effect reads |
+| `lib/field.ts` | The 3D bars on the home page |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+To add a project, add an entry in `content/projects.ts` and a demo in `components/Demo.tsx`.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Visitors who ask their system for reduced motion get a still version.
