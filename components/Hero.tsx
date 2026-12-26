@@ -10,6 +10,8 @@ export function Hero({ words, intro }: { words: string[]; intro: string }) {
   const host = useRef<HTMLDivElement>(null);
   const [tilt, setTilt] = useState<"ask" | "on" | "denied">("ask");
   const canAsk = useSyncExternalStore(noop, needsTiltPermission, () => false);
+  const still = useSyncExternalStore(noop, prefersReducedMotion, () => false);
+  const [noField, setNoField] = useState(false);
   const touch = useSyncExternalStore(
     noop,
     () => window.matchMedia("(pointer: coarse)").matches,
@@ -27,7 +29,8 @@ export function Hero({ words, intro }: { words: string[]; intro: string }) {
         if (!gone) dispose = mountField(el, prefersReducedMotion());
       })
       .catch(() => {
-        // No WebGL: the page reads fine on its plain ground.
+        // No WebGL: the page reads fine on its plain ground, without the hint.
+        if (!gone) setNoField(true);
       });
     return () => {
       gone = true;
@@ -55,11 +58,13 @@ export function Hero({ words, intro }: { words: string[]; intro: string }) {
         </div>
       </div>
       <div className="wrap mt-auto flex flex-wrap items-end justify-between gap-4 pb-6 text-base">
-        <p className="max-w-[46ch] rounded-md bg-bg/80 px-3 py-2">
-          Each bar is a request, as tall as the answer it needs.{" "}
-          {touch ? "Drag across to sort them" : "Move your cursor across to sort them"}, shortest first.
-        </p>
-        {touch && canAsk && tilt !== "on" && (
+        {!noField && (
+          <p className="max-w-[46ch] rounded-md bg-bg/80 px-3 py-2">
+            Each bar is a request, as tall as the answer it needs.
+            {!still && ` ${touch ? "Drag" : "Move your cursor"} across to sort them, shortest first.`}
+          </p>
+        )}
+        {touch && !still && !noField && canAsk && tilt !== "on" && (
           <button
             type="button"
             className="btn bg-bg/80"

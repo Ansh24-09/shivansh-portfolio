@@ -7,7 +7,7 @@ export function Contact() {
       <div className="wrap grid gap-8 py-[clamp(56px,8vw,112px)]">
         <h2 className="display text-[clamp(34px,5vw,68px)]">Let&apos;s talk.</h2>
         <a
-          className="display w-fit max-w-full text-[clamp(19px,3.6vw,46px)] underline decoration-2 underline-offset-8 [overflow-wrap:anywhere]"
+          className="display inline-flex min-h-11 w-fit items-center max-w-full text-[clamp(19px,3.6vw,46px)] underline decoration-2 underline-offset-8 [overflow-wrap:anywhere]"
           href={`mailto:${profile.email}`}
         >
           {profile.email}

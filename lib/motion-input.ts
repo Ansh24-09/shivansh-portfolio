@@ -107,7 +107,7 @@ export function onMotion(fn: (s: MotionInput, dt: number) => void) {
 
 type PermissionedEvent = { requestPermission?: () => Promise<"granted" | "denied"> };
 
-/** iPhones and iPads only share tilt after a tap and a prompt. */
+/** Safari on iPhone and iPad, and recent Chrome, only share tilt after a tap and a prompt. */
 export function needsTiltPermission() {
   return (
     typeof DeviceOrientationEvent !== "undefined" &&
