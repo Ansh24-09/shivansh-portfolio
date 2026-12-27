@@ -63,10 +63,20 @@ export default function Home() {
             </p>
           </div>
           <div>
-            <h2 className="display text-[clamp(28px,3.4vw,46px)]">Certifications</h2>
-            <ul className="mt-5 grid gap-3 text-lg">
-              {profile.certifications.map((c) => (
-                <li key={c}>{c}</li>
+            <h2 className="display text-[clamp(28px,3.4vw,46px)]">Certificates and training</h2>
+            <ul className="mt-5 grid gap-5">
+              {profile.certificates.map((c) => (
+                <li key={c.name}>
+                  <p className="text-xl font-semibold">{c.name}</p>
+                  <p className="text-muted">{c.detail}</p>
+                  {c.file && (
+                    <a className="link inline-flex min-h-11 items-center" href={c.file}>
+                      <span>
+                        View certificate<span className="sr-only">: {c.name}</span> (PDF)
+                      </span>
+                    </a>
+                  )}
+                </li>
               ))}
             </ul>
           </div>

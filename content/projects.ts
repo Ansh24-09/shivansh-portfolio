@@ -317,7 +317,7 @@ export const profile: {
   github: string;
   linkedin: string;
   location: string;
-  certifications: string[];
+  certificates: { name: string; detail: string; file?: string }[];
 } = {
   name: "Shivansh Tripathi",
   intro:
@@ -330,10 +330,22 @@ export const profile: {
   github: "https://github.com/Ansh24-09",
   linkedin: "https://www.linkedin.com/in/shivansh-tripathi-65b546349",
   location: "Dehradun, Uttarakhand, India",
-  certifications: [
-    "IBM RAG and Agentic AI Professional Certificate (Coursera, credential TXNGVMD5YR5O)",
-    // The resume doesn't say which AWS exam. Use the exact title once Shivansh gives it.
-    "Amazon Web Services (AWS) Certification",
+  certificates: [
+    {
+      name: "IBM RAG and Agentic AI Professional Certificate",
+      detail: "Coursera, credential TXNGVMD5YR5O",
+    },
+    // These two are AWS training completions, not the AWS Certified credential. Keep the wording clear on that.
+    {
+      name: "Official Practice Exam for Solutions Architect Associate (SAA-C03)",
+      detail: "AWS training completed June 2026",
+      file: "/certificates/aws-saa-c03-practice-exam.pdf",
+    },
+    {
+      name: "AWS Security Hub CSPM Getting Started",
+      detail: "AWS training completed June 2026",
+      file: "/certificates/aws-security-hub-cspm.pdf",
+    },
   ],
 };
 
