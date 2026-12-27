@@ -69,13 +69,12 @@ export default function Home() {
                 <li key={c.name}>
                   <p className="text-xl font-semibold">{c.name}</p>
                   <p className="text-muted">{c.detail}</p>
-                  {c.file && (
-                    <a className="link inline-flex min-h-11 items-center" href={c.file}>
-                      <span>
-                        View certificate<span className="sr-only">: {c.name}</span> (PDF)
-                      </span>
-                    </a>
-                  )}
+                  <a className="link inline-flex min-h-11 items-center" href={c.href}>
+                    <span>
+                      View certificate<span className="sr-only">: {c.name}</span>
+                      {c.href.endsWith(".pdf") ? " (PDF)" : " on Coursera"}
+                    </span>
+                  </a>
                 </li>
               ))}
             </ul>
