@@ -134,25 +134,51 @@
   will-change: transform;
 }
 
-/* The bars below fill as they scroll into view, and are simply full where that is unsupported. */
+/* Result numbers and bars. lib/reveal.ts sets data-reveal: "hold" off screen, then "play". */
+.count {
+  position: relative;
+  display: inline-block;
+}
+.count-now {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+}
+@media screen {
+  .count:is([data-reveal="hold"], [data-reveal="play"]) .count-final {
+    opacity: 0;
+  }
+}
+@media print {
+  .count-now {
+    display: none;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .bar-fill {
+    transform-origin: left;
+    animation: draw 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  [data-reveal="hold"] .bar-fill {
+    animation: none;
+    transform: scaleX(0);
+  }
+}
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Project text rises as it scrolls into view, and simply sits in place where that is unsupported. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .fill-in {
-      transform-origin: left;
-      animation: fill-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 32%;
-    }
     .rise {
       animation: rise linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 90%;
     }
-  }
-}
-@keyframes fill-in {
-  from {
-    transform: scaleX(0.04);
   }
 }
 @keyframes rise {
