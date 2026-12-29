@@ -25,9 +25,9 @@ export default function Home() {
       <section className="border-t border-line py-[clamp(56px,8vw,112px)]" aria-labelledby="more-title">
         <div className="wrap">
           <h2 id="more-title" className="display text-[clamp(28px,3.4vw,46px)]">
-            Smaller projects
+            Smaller projects and open source
           </h2>
-          <ul className="mt-8 grid gap-5 md:grid-cols-3">
+          <ul className="mt-8 grid gap-5 md:grid-cols-2">
             {more.map((m) => (
               <li key={m.name}>
                 <TiltCard href={m.repo}>

@@ -96,7 +96,7 @@ export const projects: Project[] = [
     name: "Fraud Gateway",
     title: "Payment fraud checks that keep working when the model fails",
     summary:
-      "A payment authorization service that answers approve, review or decline within milliseconds. If its model is slow or down, a circuit breaker switches to rules.",
+      "A payment authorization service that answers approve, review or decline within milliseconds. If its model is slow or down, it switches to rules, and it can watch payments without blocking any.",
     headline: {
       value: "5.9 ms",
       label: "P99 latency at 1,500 transactions per second, with 0 errors in 90,000 requests on one 4-vCPU machine",
@@ -109,7 +109,7 @@ export const projects: Project[] = [
         { label: "My LightGBM model", value: 86.7, display: "86.7%", mine: true },
       ],
     },
-    stack: ["Python", "FastAPI", "Redis", "LightGBM", "ONNX", "PostgreSQL"],
+    stack: ["Python", "FastAPI", "Redis", "LightGBM", "ONNX", "PostgreSQL", "Docker"],
     repo: "https://github.com/Ansh24-09/fraud-scoring-gateway",
     how: [
       {
@@ -128,6 +128,14 @@ export const projects: Project[] = [
         title: "Decide and record",
         body: "Thresholds set on validation data turn the score into a decision. An audit log is written to Postgres in batches, so it never slows a payment.",
       },
+      {
+        title: "Refuse overload early",
+        body: "Each worker makes at most 16 decisions at a time and tells other callers to retry in a second. That replaced a queue where everyone waited.",
+      },
+      {
+        title: "Watch before blocking",
+        body: "In watch mode it approves everything and records what it would have decided. The production setup starts this way, behind HTTPS, with alerts and daily backups that get a restore test every week.",
+      },
     ],
     results: [
       {
@@ -139,14 +147,14 @@ export const projects: Project[] = [
         body: "Traffic sent to the fallback after I changed the breaker to trip on failure rate instead of failure count. The first version kept tripping on harmless timeouts.",
       },
       {
-        figure: "1.7 ms",
-        body: "P99 measured inside the service. The rest of the 5.9 ms is outside it, on a machine that also ran the load generator.",
+        figure: "11 s to 1 s",
+        body: "Worst answer time when flooded with 5,000 requests per second, after I made it refuse overload instead of queueing. It refused 23 to 45% of requests. Short runs on a laptop.",
       },
     ],
     lost: [
       {
-        title: "It saturates past about 2,000 per second",
-        body: "At 2,500 transactions per second on the same machine, 1.2% of requests failed and P99 latency passed one second.",
+        title: "Overload still costs requests",
+        body: "At 2,500 transactions per second, an earlier version failed 1.2% of requests and P99 latency passed one second. It now refuses the extra ones quickly, so callers need a plan for a refusal.",
       },
       {
         title: "A suddenly slow model still hurts",
@@ -156,9 +164,13 @@ export const projects: Project[] = [
         title: "Subtle fraud gets through",
         body: "The model caught 52% of single, mildly unusual charges, measured on only 27 cases. The rules caught none.",
       },
+      {
+        title: "The backup rules have a gap",
+        body: "When Redis is down, the rules that take over approve a domestic online charge of 9,999 at a high-risk merchant. That has to be settled before it blocks real payments.",
+      },
     ],
     limits:
-      "The transactions are synthetic, in the style of PaySim, so the fraud scores show that the pipeline works and not how it would do on real payments.",
+      "The transactions are synthetic, in the style of PaySim, so the fraud scores show that the pipeline works and not how it would do on real payments. The 5.9 ms run was recorded before caller keys and the overload limit were added, and the production setup has not run on a real server yet.",
   },
 
   {
@@ -166,7 +178,7 @@ export const projects: Project[] = [
     name: "SQL Regression Detector",
     title: "Catching slow SQL before it ships",
     summary:
-      "A pull request check for Postgres that predicts which queries a migration will slow down. It comments on the pull request with the plan changes and the predicted slowdown.",
+      "A GitHub Action for Postgres that predicts which queries a migration will slow down, and comments on the pull request. Version 1.0 can be added to any repository with SQL migrations.",
     headline: {
       value: "86 to 89%",
       label: "of injected slowdowns caught, vs 67 to 72% for Postgres's own cost estimate, across two machines",
@@ -193,7 +205,7 @@ export const projects: Project[] = [
       },
       {
         title: "Predict both runtimes",
-        body: "Gradient-boosted trees and a PyTorch network over the plan tree each correct Postgres's estimate, and their predictions are averaged. They see only what plain EXPLAIN shows.",
+        body: "Gradient-boosted trees and a PyTorch network over the plan tree each correct Postgres's estimate, and their predictions are averaged. They trained on 7,000 measured runs, 4,000 of them from randomly generated joins.",
       },
       {
         title: "Report on the pull request",
@@ -206,8 +218,8 @@ export const projects: Project[] = [
         body: "P90 prediction error on query shapes the model never saw, against 5.1 to 7.5x for Postgres's estimate. 1x would be perfect.",
       },
       {
-        figure: "7,000",
-        body: "measured query runs in the training data. 4,000 came from randomly generated joins, which helped more than changing the model did.",
+        figure: "6 of 6",
+        body: "queries it flagged in an example shop app, which it had never seen, were at least 5 times slower when measured. This was a small test: three dropped indexes and one primary key.",
       },
       {
         figure: "9x vs 1.11x",
@@ -229,7 +241,7 @@ export const projects: Project[] = [
       },
     ],
     limits:
-      "The data is generated in the shape of TPC-H at a small scale (600,000 order lines). The benchmark queries come from templates that were also used in training.",
+      "The bundled model was trained on one schema, generated in the shape of TPC-H at a small scale (600,000 order lines). The benchmark queries come from templates that were also used in training.",
   },
 
   {
@@ -407,6 +419,7 @@ export const skills: { group: string; items: { name: string; usedIn: Project["sl
   {
     group: "Tools",
     items: [
+      { name: "Docker", usedIn: ["predserve", "fraud-scoring-gateway"] },
       { name: "GitHub Actions", usedIn: ["predserve", "fraud-scoring-gateway", "sql-regression-detector"] },
       { name: "Prometheus", usedIn: ["fraud-scoring-gateway"] },
       { name: "Grafana", usedIn: ["fraud-scoring-gateway"] },
@@ -420,6 +433,12 @@ export const skills: { group: string; items: { name: string; usedIn: Project["sl
 ];
 
 export const more: { name: string; body: string; repo: string }[] = [
+  {
+    // Both pull requests were still open on 2026-12-29. Update this when they are merged or closed.
+    name: "BadgeMagic fixes",
+    body: "Two bug fixes I proposed to FOSSASIA's open-source LED badge app, now in review. One picks the right firmware for each badge model, and the other tells you when an update check fails.",
+    repo: "https://github.com/fossasia/badgemagic-app/pulls/Ansh24-09",
+  },
   {
     name: "In Your Way",
     body: "A Claude Code add-on that rewrites a rough prompt as a precise brief before Claude reads it. It falls back to your own words if the rewrite drops a detail it checks for, such as a file name or a number.",
