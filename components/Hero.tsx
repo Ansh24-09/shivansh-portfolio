@@ -1,46 +1,25 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
+import { getFieldStatus, onFieldStatus } from "@/lib/field-status";
 import { needsTiltPermission, prefersReducedMotion, requestTilt } from "@/lib/motion-input";
 import { StretchName } from "./StretchName";
 
 const noop = () => () => {};
 
 export function Hero({ words, intro }: { words: string[]; intro: string }) {
-  const host = useRef<HTMLDivElement>(null);
   const [tilt, setTilt] = useState<"ask" | "on" | "denied">("ask");
   const canAsk = useSyncExternalStore(noop, needsTiltPermission, () => false);
   const still = useSyncExternalStore(noop, prefersReducedMotion, () => false);
-  const [noField, setNoField] = useState(false);
+  const noField = useSyncExternalStore(onFieldStatus, getFieldStatus, () => "loading" as const) === "off";
   const touch = useSyncExternalStore(
     noop,
     () => window.matchMedia("(pointer: coarse)").matches,
     () => false,
   );
 
-  useEffect(() => {
-    const el = host.current;
-    if (!el) return;
-    let dispose: (() => void) | undefined;
-    let gone = false;
-    // three.js loads after the words are on screen.
-    import("@/lib/field")
-      .then(({ mountField }) => {
-        if (!gone) dispose = mountField(el, prefersReducedMotion());
-      })
-      .catch(() => {
-        // No WebGL: the page reads fine on its plain ground, without the hint.
-        if (!gone) setNoField(true);
-      });
-    return () => {
-      gone = true;
-      dispose?.();
-    };
-  }, []);
-
   return (
-    <section className="relative isolate flex min-h-[max(640px,100svh)] flex-col overflow-hidden">
-      <div ref={host} className="absolute inset-0 -z-10" aria-hidden />
+    <section data-hero className="relative isolate flex min-h-[max(640px,100svh)] flex-col overflow-hidden">
       <div
         className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,var(--bg)_30%,transparent_62%)] [mask-image:linear-gradient(to_bottom,#000_50%,transparent_72%)] max-md:hidden"
         aria-hidden

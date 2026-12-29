@@ -1,4 +1,5 @@
 import { About } from "@/components/About";
+import { BarField } from "@/components/BarField";
 import { Hero } from "@/components/Hero";
 import { ProjectBand } from "@/components/ProjectBand";
 import { Skills } from "@/components/Skills";
@@ -10,6 +11,7 @@ const words = profile.name.split(" ");
 export default function Home() {
   return (
     <>
+      <BarField />
       <Hero words={words} intro={profile.intro} />
 
       <section id="work" aria-labelledby="work-title">

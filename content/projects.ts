@@ -1,7 +1,8 @@
 // Copy and numbers for the site. Numbers were checked against each repo's README
 // and results files on 2026-12-26. No phone number, at Shivansh's request.
 
-export type Bar = { label: string; value: number; display: string; mine?: boolean };
+// short replaces the label where five bars share a phone screen.
+export type Bar = { label: string; short?: string; value: number; display: string; mine?: boolean };
 
 export type Project = {
   slug: "predserve" | "fraud-scoring-gateway" | "sql-regression-detector" | "learned-cache-sim";
@@ -33,10 +34,10 @@ export const projects: Project[] = [
       title: "Traffic served with P99 time to first token under 2 s",
       note: "Requests per second, higher is better. Llama-3-8B on a simulated A10G, 2,000 held-out requests per run, mean of 3 seeds.",
       bars: [
-        { label: "First come, first served (vLLM default)", value: 4.91, display: "4.91" },
-        { label: "Shortest first, prompt structure only", value: 5.25, display: "5.25" },
-        { label: "Shortest first, my predictor", value: 5.44, display: "5.44", mine: true },
-        { label: "Shortest first, perfect knowledge", value: 5.62, display: "5.62" },
+        { label: "First come, first served (vLLM default)", short: "First come first served", value: 4.91, display: "4.91" },
+        { label: "Shortest first, prompt structure only", short: "Prompt structure only", value: 5.25, display: "5.25" },
+        { label: "Shortest first, my predictor", short: "My predictor", value: 5.44, display: "5.44", mine: true },
+        { label: "Shortest first, perfect knowledge", short: "Perfect knowledge", value: 5.62, display: "5.62" },
       ],
     },
     stack: ["Python", "NumPy", "LightGBM", "FastAPI"],
@@ -261,7 +262,7 @@ export const projects: Project[] = [
         { label: "LRU", value: 69.2, display: "69.2%" },
         { label: "W-TinyLFU", value: 69.5, display: "69.5%" },
         { label: "ARC", value: 70.9, display: "70.9%" },
-        { label: "My learned policy", value: 71.5, display: "71.5%", mine: true },
+        { label: "My learned policy", short: "Mine", value: 71.5, display: "71.5%", mine: true },
         { label: "Belady (knows the future)", value: 82.5, display: "82.5%" },
       ],
     },
