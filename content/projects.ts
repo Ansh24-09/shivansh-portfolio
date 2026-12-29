@@ -329,6 +329,7 @@ export const profile: {
   email: string;
   github: string;
   linkedin: string;
+  resume: string;
   location: string;
   story: string[];
   /** Set to null to leave this out of the About section. */
@@ -347,6 +348,8 @@ export const profile: {
   email: "shivanshtripathi2409@gmail.com",
   github: "https://github.com/Ansh24-09",
   linkedin: "https://www.linkedin.com/in/shivansh-tripathi-65b546349",
+  // The short resume, rebuilt without the phone number. Never replace it with the original.
+  resume: "/resume/Shivansh_Tripathi_Resume.pdf",
   location: "Dehradun, Uttarakhand, India",
   story: [
     "I study computer science and AI in Dehradun. The four systems on this page all ask the same question: can a small model make a better choice than the rule a system uses by default?",

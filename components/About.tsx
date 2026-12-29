@@ -20,9 +20,14 @@ export function About() {
             {lookingFor && (
               <div className="mt-8 max-w-[60ch] border-t border-line pt-6">
                 <p className="display text-[clamp(24px,2.4vw,34px)] leading-[1.15] text-peach">{lookingFor}</p>
-                <a className="btn btn-on mt-5" href="#contact">
-                  Get in touch
-                </a>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <a className="btn btn-on" href="#contact">
+                    Get in touch
+                  </a>
+                  <a className="btn" href={profile.resume} download>
+                    Download resume (PDF)
+                  </a>
+                </div>
               </div>
             )}
           </div>
