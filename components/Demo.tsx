@@ -9,7 +9,7 @@ const demos: Record<Project["slug"], { title: string; Component: ComponentType }
   predserve: { title: "Try it: two ways to run the same queue", Component: SchedulingDemo },
   "fraud-scoring-gateway": { title: "Try it: send a payment through", Component: FraudDemo },
   "sql-regression-detector": { title: "Try it: drop an index", Component: SqlDemo },
-  "learned-cache-sim": { title: "Try it: request items from a tiny cache", Component: CacheDemo },
+  "learned-cache-sim": { title: "Try it: beat the model at running a cache", Component: CacheDemo },
 };
 
 export function Demo({ slug }: { slug: Project["slug"] }) {

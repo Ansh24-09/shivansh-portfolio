@@ -325,11 +325,16 @@ export const profile: {
   school: string;
   degree: string;
   years: string;
+  progress: string;
   cgpa: string;
   email: string;
   github: string;
   linkedin: string;
+  resume: string;
   location: string;
+  story: string[];
+  /** Set to null to leave this out of the About section. */
+  lookingFor: string | null;
   certificates: { name: string; detail: string; href: string }[];
 } = {
   name: "Shivansh Tripathi",
@@ -338,11 +343,22 @@ export const profile: {
   school: "Graphic Era Deemed to be University, Dehradun",
   degree: "B.Tech in Computer Science (AI)",
   years: "2024 to 2028",
+  // From Shivansh on 2026-12-29. The semester needs updating each term.
+  progress: "In my 6th semester, graduating in June 2028",
   cgpa: "8.12",
   email: "shivanshtripathi2409@gmail.com",
   github: "https://github.com/Ansh24-09",
   linkedin: "https://www.linkedin.com/in/shivansh-tripathi-65b546349",
+  // The short resume, rebuilt without the phone number. Never replace it with the original.
+  resume: "/resume/Shivansh_Tripathi_Resume.pdf",
   location: "Dehradun, Uttarakhand, India",
+  story: [
+    "I study computer science and AI in Dehradun. The four systems on this page all ask the same question: can a small model make a better choice than the rule a system uses by default?",
+    "I've tried it on which LLM request to run first, which payment to stop, which query a migration will slow down, and what a full cache should throw out. Sometimes the model wins. Sometimes it doesn't: my cache model lost 6 of its 15 tests, and each project page has a section on what didn't work.",
+    "I've also written a small transformer from scratch in PyTorch and proposed two bug fixes to FOSSASIA's open-source badge app. Now I'm building MessFit, a workout and mess-meal tracker for hostel students.",
+  ],
+  // Wording confirmed by Shivansh on 2026-12-29.
+  lookingFor: "Looking for a summer 2027 internship in machine learning engineering or backend systems.",
   certificates: [
     // Two single IBM courses, not the full RAG and Agentic AI Professional Certificate.
     {

@@ -14,6 +14,9 @@ export function Contact() {
         </a>
         <div className="flex flex-wrap gap-3 [&_.btn]:border-bg [&_.btn]:text-bg [&_.btn:hover]:bg-bg [&_.btn:hover]:text-ink">
           <CopyEmail email={profile.email} />
+          <a className="btn" href={profile.resume} download>
+            Resume (PDF)
+          </a>
           <a className="btn" href={profile.github}>
             GitHub
           </a>

@@ -2,7 +2,8 @@
  * Toy cache simulator behind the eviction demo. Pure functions, seeded, no DOM.
  *
  * This is an illustration of learned-cache-sim, not a port of it. The real
- * project scores objects with a LightGBM model; `predictWait` below is a small
+ * project scores objects with a LightGBM model (ported in model.ts for the challenge);
+ * `predictWait` below is a small
  * hand-written estimate that plays the same role.
  *
  * Rules shared by every policy:

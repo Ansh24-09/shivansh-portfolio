@@ -262,7 +262,7 @@ export function mountField(host: HTMLElement, still: boolean) {
     const from = leg === 0 ? null : charts[leg - 1];
     const to = charts[leg] as Chart | undefined;
     const a: Stop = from ?? hero;
-    zone.value.set(a.floor - scroll + (from ? 8 : -40), to ? to.ceiling - scroll : 1e6);
+    zone.value.set(a.floor - scroll + (from ? 8 : 0), to ? to.ceiling - scroll : 1e6);
 
     const lampX = (px - 0.5) * width;
     const lampZ = (py - 0.6) * depth * 1.4;

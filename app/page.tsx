@@ -1,3 +1,4 @@
+import { About } from "@/components/About";
 import { BarField } from "@/components/BarField";
 import { Hero } from "@/components/Hero";
 import { ProjectBand } from "@/components/ProjectBand";
@@ -52,37 +53,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="about" className="border-t border-line py-[clamp(56px,8vw,112px)]" aria-labelledby="about-title">
-        <div className="wrap grid gap-10 md:grid-cols-2">
-          <div>
-            <h2 id="about-title" className="display text-[clamp(28px,3.4vw,46px)]">
-              Education
-            </h2>
-            <p className="mt-5 text-xl font-semibold">{profile.degree}</p>
-            <p>{profile.school}</p>
-            <p className="text-muted">
-              {profile.years}, CGPA {profile.cgpa}
-            </p>
-          </div>
-          <div>
-            <h2 className="display text-[clamp(28px,3.4vw,46px)]">Certificates and training</h2>
-            <ul className="mt-5 grid gap-5">
-              {profile.certificates.map((c) => (
-                <li key={c.name}>
-                  <p className="text-xl font-semibold">{c.name}</p>
-                  <p className="text-muted">{c.detail}</p>
-                  <a className="link inline-flex min-h-11 items-center" href={c.href}>
-                    <span>
-                      View certificate<span className="sr-only">: {c.name}</span>
-                      {c.href.endsWith(".pdf") ? " (PDF)" : " on Coursera"}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
+      <About />
     </>
   );
 }
