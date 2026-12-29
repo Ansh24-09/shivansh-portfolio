@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Bars } from "@/components/Bars";
+import { CountUp } from "@/components/CountUp";
 import { Demo } from "@/components/Demo";
 import { projects } from "@/content/projects";
 
@@ -62,7 +63,9 @@ export default async function Work({ params }: PageProps<"/work/[slug]">) {
           <ul className="mt-8 grid gap-10 md:grid-cols-3">
             {p.results.map((r) => (
               <li key={r.figure}>
-                <p className="display text-[clamp(40px,5vw,68px)] text-ember">{r.figure}</p>
+                <p className="display text-[clamp(40px,5vw,68px)] text-ember">
+                  <CountUp text={r.figure} />
+                </p>
                 <p className="mt-3 max-w-[44ch]">{r.body}</p>
               </li>
             ))}

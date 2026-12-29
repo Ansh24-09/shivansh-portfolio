@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Project } from "@/content/projects";
+import { CountUp } from "./CountUp";
 import { Demo } from "./Demo";
 
 export function ProjectBand({ project: p, flip }: { project: Project; flip: boolean }) {
@@ -15,7 +16,9 @@ export function ProjectBand({ project: p, flip }: { project: Project; flip: bool
           <h3 className="display mt-2 text-[clamp(30px,3.6vw,50px)]">{p.title}</h3>
           <p className="mt-5 max-w-[56ch] text-lg">{p.summary}</p>
           <p className="mt-8">
-            <span className="display block text-[clamp(56px,7vw,104px)] text-ember">{p.headline.value}</span>
+            <span className="display block text-[clamp(56px,7vw,104px)] text-ember">
+              <CountUp text={p.headline.value} />
+            </span>
             <span className="mt-2 block max-w-[44ch]">{p.headline.label}</span>
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
