@@ -1,10 +1,12 @@
 import Link from "next/link";
 import type { Project } from "@/content/projects";
 import { Demo } from "./Demo";
+import { ResultStage } from "./ResultStage";
 
 export function ProjectBand({ project: p, flip }: { project: Project; flip: boolean }) {
   return (
     <article id={p.slug} className="border-t border-line py-[clamp(56px,8vw,120px)]">
+      <ResultStage chart={p.chart} />
       <div
         className={`wrap grid items-center gap-x-[clamp(32px,5vw,80px)] gap-y-10 ${
           flip ? "lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]" : "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
