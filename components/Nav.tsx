@@ -9,7 +9,7 @@ const links = [
 
 export function Nav({ name }: { name: string }) {
   return (
-    <header className="fixed inset-x-0 top-0 z-20 bg-bg/90">
+    <header className="site-header fixed inset-x-0 top-0 z-20 bg-bg/90">
       <nav aria-label="Main" className="wrap flex min-h-16 items-center justify-between gap-3">
         <Link href="/" className="display hidden text-xl sm:block">
           {name}

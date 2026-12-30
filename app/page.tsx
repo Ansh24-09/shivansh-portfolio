@@ -1,6 +1,7 @@
 import { About } from "@/components/About";
 import { BarField } from "@/components/BarField";
 import { Hero } from "@/components/Hero";
+import { PageFade } from "@/components/PageFade";
 import { ProjectBand } from "@/components/ProjectBand";
 import { Skills } from "@/components/Skills";
 import { TiltCard } from "@/components/TiltCard";
@@ -10,7 +11,7 @@ const words = profile.name.split(" ");
 
 export default function Home() {
   return (
-    <>
+    <PageFade>
       <BarField />
       <Hero words={words} intro={profile.intro} />
 
@@ -54,6 +55,6 @@ export default function Home() {
       </section>
 
       <About />
-    </>
+    </PageFade>
   );
 }

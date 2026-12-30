@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Project } from "@/content/projects";
 import { CountUp } from "./CountUp";
 import { Demo } from "./Demo";
+import { MorphTitle } from "./MorphTitle";
 import { ResultStage } from "./ResultStage";
 
 export function ProjectBand({ project: p, flip }: { project: Project; flip: boolean }) {
@@ -15,7 +16,11 @@ export function ProjectBand({ project: p, flip }: { project: Project; flip: bool
       >
         <div className={`rise ${flip ? "lg:order-2" : ""}`}>
           <p className="text-lg text-muted">{p.name}</p>
-          <h3 className="display mt-2 text-[clamp(30px,3.6vw,50px)]">{p.title}</h3>
+          <MorphTitle slug={p.slug}>
+            <h3 id={`${p.slug}-title`} className="display mt-2 max-w-[8em] text-[clamp(30px,3.6vw,50px)]">
+              {p.title}
+            </h3>
+          </MorphTitle>
           <p className="mt-5 max-w-[56ch] text-lg">{p.summary}</p>
           <p className="mt-8">
             <span className="display block text-[clamp(56px,7vw,104px)] text-ember">

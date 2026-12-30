@@ -199,3 +199,63 @@
     display: none;
   }
 }
+
+/* Moving between pages: the project title travels (components/MorphTitle.tsx) while the rest fades. */
+.site-header {
+  view-transition-name: site-header;
+}
+::view-transition {
+  background: var(--bg);
+  pointer-events: none;
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 2;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+::view-transition-group(.page) {
+  animation: none;
+}
+::view-transition-old(.page) {
+  animation: page-out 0.18s ease-in both;
+}
+::view-transition-new(.page) {
+  animation: page-in 0.34s ease-out 0.2s both;
+}
+::view-transition-group(.title-morph) {
+  z-index: 1;
+  animation-duration: 0.52s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Both titles break into the same lines, so one copy is enough. Fading two would show double. */
+::view-transition-old(.title-morph) {
+  display: none;
+}
+::view-transition-new(.title-morph) {
+  animation: none;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  ::view-transition-old(*) {
+    display: none;
+  }
+}
